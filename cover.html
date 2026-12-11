@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Cover | A Tenth of Mercy</title>
+<meta name="description" content="The hand-painted cover of A Tenth of Mercy by Rob Kerr, painted by Omar Hanno. See the painting take shape, stage by stage.">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body { height: 100%; }
+  body {
+    background: #0d0a08;
+    color: #f2e6cf;
+    font-family: Georgia, "Times New Roman", serif;
+  }
+
+  /* HAMBURGER MENU (same as Archive Room, Webisodes and Contact) */
+  .menu-button {
+    position: fixed; top: 22px; left: 22px; z-index: 1000;
+    width: 48px; height: 48px;
+    border: 1px solid rgba(210, 166, 70, 0.75); border-radius: 4px;
+    background: rgba(0, 0, 0, 0.72); color: #d8ad52;
+    cursor: pointer; -webkit-tap-highlight-color: transparent;
+    display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px;
+    transition: background 0.25s ease, transform 0.25s ease;
+  }
+  .menu-button:hover { background: rgba(35, 25, 10, 0.9); transform: scale(1.04); }
+  .menu-button span { display: block; width: 23px; height: 2px; background: #d8ad52; }
+
+  .menu {
+    position: fixed; top: 0; left: 0; z-index: 999;
+    width: 300px; max-width: 85vw;
+    height: 100vh; height: 100dvh;
+    padding: 90px 35px 40px;
+    background: rgba(8, 6, 3, 0.97);
+    border-right: 1px solid rgba(210, 166, 70, 0.55);
+    transform: translateX(-100%);
+    transition: transform 0.35s ease;
+    line-height: 1.4;
+  }
+  .menu.open { transform: translateX(0); }
+  .menu a {
+    display: block; padding: 14px 0;
+    color: #d8ad52; text-decoration: none;
+    font-size: 18px; letter-spacing: 2px; text-transform: uppercase;
+    border-bottom: 1px solid rgba(210, 166, 70, 0.18);
+    transition: color 0.2s ease, padding-left 0.2s ease;
+  }
+  .menu a:hover { color: #f2d28a; padding-left: 6px; }
+  .menu a.active { color: #f2d28a; }
+
+  .menu-overlay {
+    position: fixed; inset: 0; z-index: 998;
+    background: rgba(0, 0, 0, 0.55);
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.35s ease;
+  }
+  .menu-overlay.open { opacity: 1; pointer-events: auto; }
+
+  @media (max-width: 700px) {
+    .menu-button { top: 14px; left: 14px; width: 43px; height: 43px; }
+    .menu { width: 280px; padding-top: 78px; }
+    .menu a { font-size: 16px; }
+  }
+
+  /* =========================
+     COVER PAGE
+  ========================= */
+  .page {
+    height: 100vh;
+    height: 100dvh;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: clamp(24px, 4vw, 64px);
+    align-items: center;
+    padding: 28px clamp(20px, 5vw, 80px) 28px clamp(76px, 7vw, 110px);
+  }
+
+  .painting {
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .painting button {
+    height: 100%;
+    max-width: 100%;
+    padding: 0;
+    background: none;
+    border: 0;
+    cursor: zoom-in;
+    line-height: 0;
+  }
+  .painting img {
+    height: 100%;
+    max-height: calc(100vh - 56px);
+    max-height: calc(100dvh - 56px);
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    border: 1px solid #5a4522;
+    border-radius: 4px;
+    box-shadow: 0 18px 50px rgba(0,0,0,0.7);
+  }
+
+  .info { min-height: 0; }
+
+  .eyebrow {
+    color: #d5ad61; font-size: 13px; letter-spacing: 4px; text-transform: uppercase;
+  }
+  h1 {
+    margin-top: 8px;
+    color: #d8b66b;
+    font-size: clamp(26px, 3.4vw, 44px);
+    font-weight: normal;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+  }
+  .lede {
+    margin-top: 14px;
+    max-width: 560px;
+    font-size: clamp(16px, 1.5vw, 19px);
+    line-height: 1.5;
+    color: #eadfc9;
+  }
+
+  .stages {
+    margin-top: clamp(14px, 2.4vh, 26px);
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 8px;
+    max-width: 600px;
+  }
+  .stage {
+    padding: 0; background: none; border: 1px solid #5a4522; border-radius: 3px;
+    cursor: pointer; line-height: 0; overflow: hidden;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+  .stage:hover { transform: translateY(-2px); border-color: #d8ad58; }
+  .stage img { width: 100%; aspect-ratio: 5 / 7; object-fit: cover; display: block; }
+
+  .watch {
+    margin-top: clamp(14px, 2.4vh, 26px);
+    display: block;
+    width: min(420px, 100%);
+    padding: 16px 20px;
+    background: #6e1b17;
+    border: 1px solid #c49b52;
+    border-radius: 6px;
+    color: #fff4dc;
+    font-family: inherit;
+    font-size: 16px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s ease, filter 0.2s ease;
+  }
+  .watch:hover { transform: translateY(-2px); filter: brightness(1.12); }
+
+  .artist {
+    margin-top: clamp(14px, 2.4vh, 26px);
+    max-width: 600px;
+    padding-top: clamp(12px, 2vh, 20px);
+    border-top: 1px solid #2a2114;
+  }
+  .artist h2 {
+    font-size: 13px; font-weight: normal; letter-spacing: 3px;
+    text-transform: uppercase; color: #d5ad61;
+  }
+  .artist .name { margin-top: 4px; font-size: 22px; color: #fff4dc; }
+  .artist p { margin-top: 6px; font-size: 15px; line-height: 1.5; color: #d9cdb6; }
+
+  a:focus-visible, button:focus-visible { outline: 2px solid #ecd3a4; outline-offset: 3px; }
+
+  /* =========================
+     LIGHTBOX + VIDEO POPUP
+  ========================= */
+  .overlay {
+    position: fixed; inset: 0; z-index: 50;
+    background: rgba(0,0,0,0.92);
+    display: none;
+    align-items: center; justify-content: center;
+    flex-direction: column;
+    padding: 20px;
+  }
+  .overlay.open { display: flex; }
+
+  .close {
+    position: absolute; top: 14px; right: 16px;
+    width: 44px; height: 44px;
+    background: none; border: 1px solid #6b5326; border-radius: 4px;
+    color: #d8ad58; font-size: 26px; line-height: 1; cursor: pointer;
+  }
+
+  .lb-frame { display: flex; align-items: center; gap: 12px; max-width: 100%; }
+  .lb-frame img {
+    max-height: calc(100vh - 130px);
+    max-height: calc(100dvh - 130px);
+    max-width: calc(100vw - 130px);
+    width: auto; height: auto;
+    border: 1px solid #5a4522; border-radius: 3px;
+  }
+  .nav-arrow {
+    flex: none; width: 44px; height: 64px;
+    background: none; border: 1px solid #6b5326; border-radius: 4px;
+    color: #d8ad58; font-size: 28px; cursor: pointer;
+  }
+  .caption {
+    margin-top: 12px; text-align: center;
+    color: #eadfc9; font-size: 17px; letter-spacing: 1px;
+  }
+  .caption small { display: block; margin-top: 2px; color: #a8946a; font-size: 13px; letter-spacing: 3px; text-transform: uppercase; }
+
+  .video-box {
+    height: calc(100vh - 90px);
+    height: calc(100dvh - 90px);
+    max-height: 860px;
+    aspect-ratio: 9 / 16;
+    max-width: 100%;
+  }
+  .video-box iframe { width: 100%; height: 100%; border: 0; border-radius: 6px; background: #000; }
+
+  /* =========================
+     MOBILE: stack and allow scrolling
+  ========================= */
+  @media (max-width: 800px) {
+    html, body { height: auto; }
+    .page {
+      height: auto;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: start;
+      padding: 76px 18px 48px;
+    }
+    .painting { height: auto; }
+    .painting button { height: auto; }
+    .painting img { height: auto; width: min(420px, 100%); max-height: none; }
+    h1 { letter-spacing: 4px; }
+    .stages { gap: 6px; }
+    .lb-frame img { max-width: calc(100vw - 40px); }
+    .nav-arrow { position: absolute; bottom: 20px; width: 56px; height: 44px; }
+    #prev { left: 20px; } #next { right: 20px; }
+    .lb-frame { margin-bottom: 40px; }
+  }
+
+  @media (max-height: 640px) and (min-width: 801px) {
+    .lede { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<button class="menu-button" id="menuButton" aria-label="Open menu" aria-expanded="false">
+  <span></span><span></span><span></span>
+</button>
+
+<nav class="menu" id="menu">
+  <a href="index.html">Home</a>
+  <a href="archive.html">Archive Room</a>
+  <a href="webisodes.html">Webisodes</a>
+  <a href="cover.html" class="active">Cover</a>
+  <a href="contact.html">Contact</a>
+</nav>
+<div class="menu-overlay" id="menuOverlay"></div>
+
+<main class="page">
+
+  <div class="painting">
+    <button type="button" onclick="openLightbox(6)" aria-label="View the finished cover painting larger">
+      <img src="a_tenth_of_mercy_original_no_labels.jpg" alt="The finished cover painting for A Tenth of Mercy: open shackles and chains at the foot of a large tree, sunflowers growing from one cuff, a plantation house in the distance under a sunset sky.">
+    </button>
+  </div>
+
+  <div class="info">
+    <div class="eyebrow">The Cover</div>
+    <h1>Painted by Hand</h1>
+    <p class="lede">
+      The cover of <em>A Tenth of Mercy</em> was painted on canvas by Omar Hanno.
+      Follow the painting from first sketch to finished canvas.
+    </p>
+
+    <div class="stages" id="stages"></div>
+
+    <button type="button" class="watch" onclick="openVideo()">&#9654; Watch the Reveal</button>
+
+    <div class="artist">
+      <h2>The Artist</h2>
+      <div class="name">Omar Hanno</div>
+      <p>
+        Omar Hanno is a comic book artist, illustrator and traditional painter. He is a teaching assistant at the
+        Faculty of Fine Arts at Alexandria University in Egypt, and the founder of the indie studio Mojokers Art and Comics.
+      </p>
+    </div>
+  </div>
+
+</main>
+
+<!-- LIGHTBOX -->
+<div class="overlay" id="lightbox" role="dialog" aria-modal="true" aria-label="Cover painting stages">
+  <button class="close" onclick="closeLightbox()" aria-label="Close">&times;</button>
+  <div class="lb-frame">
+    <button class="nav-arrow" id="prev" onclick="step(-1)" aria-label="Previous stage">&#8249;</button>
+    <img id="lbImg" src="" alt="">
+    <button class="nav-arrow" id="next" onclick="step(1)" aria-label="Next stage">&#8250;</button>
+  </div>
+  <div class="caption" id="lbCaption"></div>
+</div>
+
+<!-- VIDEO POPUP -->
+<div class="overlay" id="videoPop" role="dialog" aria-modal="true" aria-label="Cover reveal video">
+  <button class="close" onclick="closeVideo()" aria-label="Close">&times;</button>
+  <div class="video-box" id="videoBox"></div>
+</div>
+
+<script>
+  var STAGES = [
+    { src: "1.jpeg",     title: "The first sketch" },
+    { src: "2.jpeg",     title: "Blocking in the tree" },
+    { src: "3.jpeg",     title: "Earth and field" },
+    { src: "4.jpeg",     title: "Bark, sky and house" },
+    { src: "5.jpeg",     title: "The shackles" },
+    { src: "6.jpeg",     title: "Sunflowers and sunset" },
+    { src: "a_tenth_of_mercy_original_no_labels.jpg",  title: "Finished" }
+  ];
+  var VIDEO_ID = "tGAg3zPRWc8";
+  var current = 0;
+  var lastFocus = null;
+
+  // Build the thumbnail strip
+  var strip = document.getElementById("stages");
+  STAGES.forEach(function (s, i) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "stage";
+    b.setAttribute("aria-label", "Stage " + (i + 1) + ": " + s.title);
+    var img = document.createElement("img");
+    img.src = s.src; img.alt = ""; img.loading = "lazy";
+    b.appendChild(img);
+    b.onclick = function () { openLightbox(i); };
+    strip.appendChild(b);
+  });
+
+  function showStage(i) {
+    current = (i + STAGES.length) % STAGES.length;
+    var s = STAGES[current];
+    var img = document.getElementById("lbImg");
+    img.src = s.src;
+    img.alt = s.title;
+    document.getElementById("lbCaption").innerHTML =
+      s.title + "<small>Stage " + (current + 1) + " of " + STAGES.length + "</small>";
+  }
+  function openLightbox(i) {
+    lastFocus = document.activeElement;
+    showStage(i);
+    document.getElementById("lightbox").classList.add("open");
+  }
+  function closeLightbox() {
+    document.getElementById("lightbox").classList.remove("open");
+    if (lastFocus) lastFocus.focus();
+  }
+  function step(d) { showStage(current + d); }
+
+  function openVideo() {
+    lastFocus = document.activeElement;
+    document.getElementById("videoBox").innerHTML =
+      '<iframe src="https://www.youtube.com/embed/' + VIDEO_ID +
+      '?autoplay=1&rel=0&playsinline=1" title="Omar Hanno finishing the cover painting" ' +
+      'allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+    document.getElementById("videoPop").classList.add("open");
+  }
+  function closeVideo() {
+    document.getElementById("videoBox").innerHTML = "";
+    document.getElementById("videoPop").classList.remove("open");
+    if (lastFocus) lastFocus.focus();
+  }
+
+  // Menu
+  var menuButton = document.getElementById("menuButton");
+  var menu = document.getElementById("menu");
+  var menuOverlay = document.getElementById("menuOverlay");
+  function closeMenu() {
+    menu.classList.remove("open");
+    menuOverlay.classList.remove("open");
+    menuButton.setAttribute("aria-expanded", "false");
+  }
+  menuButton.addEventListener("click", function () {
+    var isOpen = menu.classList.toggle("open");
+    menuOverlay.classList.toggle("open", isOpen);
+    menuButton.setAttribute("aria-expanded", isOpen);
+  });
+  menuOverlay.addEventListener("click", closeMenu);
+
+  // Keyboard
+  document.addEventListener("keydown", function (e) {
+    var lb = document.getElementById("lightbox").classList.contains("open");
+    var vp = document.getElementById("videoPop").classList.contains("open");
+    if (e.key === "Escape") { closeMenu(); if (lb) closeLightbox(); if (vp) closeVideo(); }
+    if (lb && e.key === "ArrowRight") step(1);
+    if (lb && e.key === "ArrowLeft") step(-1);
+  });
+
+  // Click outside the content closes the overlays
+  document.getElementById("lightbox").addEventListener("click", function (e) {
+    if (e.target === this) closeLightbox();
+  });
+  document.getElementById("videoPop").addEventListener("click", function (e) {
+    if (e.target === this) closeVideo();
+  });
+</script>
+
+</body>
+</html>
